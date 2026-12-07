@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanctum Umbrae — Arquivo das Sombras</title>
+<meta name="claude:search" content="Sanctum Umbrae é um arquivo digital de filosofia sombria e ocultismo, apresentado como uma biblioteca gótica esquecida. O visitante percorre sete câmaras temáticas e pesquisa um acervo de quatorze obras herméticas, alquímicas e místicas, guardando as favoritas. Visual em preto, vinho e dourado envelhecido, com sigilo alquímico, névoa e grão. Também chamado biblioteca oculta, gothic academia ou dark fantasy.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060a;--ink:#d8cdb8;--dim:#8f8573;--gold:#b5914f;--wine:#a63a52;--line:#2b2019;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:var(--bg)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;background:radial-gradient(ellipse at center,transparent 50%,#000 105%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:6;opacity:.09;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence baseFrequency='.85' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.cz{font-family:Cinzel,"Times New Roman",serif;font-weight:400;letter-spacing:.14em;text-transform:uppercase}
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 22px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,#3a0a16 0,transparent 62%)}
+.fog{position:absolute;inset:-20%;background:radial-gradient(circle at 20% 60%,rgba(120,100,90,.13),transparent 40%),radial-gradient(circle at 80% 35%,rgba(90,20,40,.2),transparent 45%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) scale(1.1)}}
+.sig{width:min(60vw,250px);color:var(--gold);position:relative}
+.r{transform-origin:100px 100px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{position:relative;font-size:clamp(1.8rem,9vw,4rem);margin:.7em 0 .2em;text-shadow:0 0 30px rgba(181,145,79,.35);animation:fl 8s infinite}
+@keyframes fl{0%,100%{opacity:1}46%{opacity:.85}50%{opacity:1}54%{opacity:.7}}
+.eye{position:relative;font-size:.68rem;color:var(--gold);letter-spacing:.38em;text-transform:uppercase;font-family:Cinzel,serif}
+.tag{position:relative;font-style:italic;font-size:1.3rem;color:var(--dim);max-width:28ch;margin:.5em auto 1.8em}
+.btn{position:relative;display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:12px 26px;font:.78rem Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;text-decoration:none;transition:.4s}
+.btn:hover{background:var(--gold);color:#07060a}
+section{padding:80px 0 8px}
+h2{font-size:1.1rem;color:var(--gold);text-align:center;margin:0 0 .4em}
+.sub{text-align:center;color:var(--dim);font-style:italic;margin:0 auto 30px;max-width:46ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{border:1px solid var(--line);background:linear-gradient(160deg,#130d10,#09080a);padding:18px;transition:.4s}
+.card:hover{border-color:var(--wine);box-shadow:0 0 24px rgba(107,20,38,.35)}
+.card b{font:.75rem Cinzel,serif;letter-spacing:.25em;color:var(--wine)}
+.card h3{font-size:.92rem;margin:.35em 0;line-height:1.5}
+.card p{margin:0;color:var(--dim);font-size:1.02rem;line-height:1.45}
+input{width:100%;background:#0d0a0c;border:1px solid var(--line);color:var(--ink);padding:12px;font:inherit;margin-bottom:10px;border-radius:0}
+input:focus{outline:1px solid var(--gold)}
+#chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{background:none;border:1px solid var(--line);color:var(--dim);padding:6px 12px;font:.68rem Cinzel,serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--gold)}
+details{border-bottom:1px solid var(--line);padding:13px 0}
+summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+summary::-webkit-details-marker{display:none}
+.tt{font:.95rem Cinzel,serif;letter-spacing:.08em}
+summary i{grid-column:1;color:var(--dim);font-size:.9rem}
+.st{grid-row:1/3;grid-column:2;background:none;border:0;color:#4a3d35;font-size:1.5rem;cursor:pointer;padding:6px}
+.st.on{color:var(--gold);text-shadow:0 0 10px var(--gold)}
+.bd{padding:8px 0 0;color:#bdb3a0}
+.bd p{margin:.4em 0}.bd b{color:var(--gold);font-weight:600}
+.note{font-size:.9rem;color:var(--dim);margin-top:16px;font-style:italic}
+blockquote{margin:0 0 26px;padding-left:18px;border-left:1px solid var(--wine);font-size:1.3rem;font-style:italic}
+footer{text-align:center;padding:90px 22px 60px;color:var(--dim);font-style:italic}
+footer small{display:block;margin-top:14px;font:.65rem Cinzel,serif;letter-spacing:.25em;text-transform:uppercase;color:#4a3d35}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="fog"></div>
+<svg class="sig" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width=".8" aria-hidden="true">
+<g class="r"><circle cx="100" cy="100" r="96"/><circle cx="100" cy="100" r="90" stroke-dasharray="2 5"/></g>
+<circle cx="100" cy="100" r="70"/><path d="M36 54H164L100 164Z"/><circle cx="100" cy="100" r="26"/>
+<circle cx="100" cy="100" r="16" fill="currentColor"/><circle cx="108" cy="96" r="14" fill="#07060a" stroke="none"/>
+</svg>
+<h1>Sanctum Umbrae</h1>
+<div class="eye">Arquivo das Sombras</div>
+<p class="tag">“Nem toda escuridão é ausência de luz. Algumas são presença.”</p>
+<a class="btn" href="#camaras">Atravessar o limiar</a>
+</header>
+
+<main class="wrap">
+<section id="camaras">
+<h2>As Sete Câmaras</h2>
+<p class="sub">Este arquivo não consola e não promete luz. Guarda o que a claridade jamais permitiu compreender — e lembra de quem o lê.</p>
+<div class="grid">
+<div class="card"><b>I</b><h3>A Biblioteca Esquecida</h3><p>Manuscritos que ninguém reclamou. Tratados que esperaram séculos por um leitor.</p></div>
+<div class="card"><b>II</b><h3>Arcana Philosophica</h3><p>Metafísica e existencialismo. O abismo também faz perguntas.</p></div>
+<div class="card"><b>III</b><h3>Estudos Herméticos</h3><p>O que está embaixo é como o que está em cima — e ambos observam.</p></div>
+<div class="card"><b>IV</b><h3>O Grimório Negro</h3><p>Livros de magia: o que foi escrito, queimado e copiado às escondidas.</p></div>
+<div class="card"><b>V</b><h3>O Véu da Existência</h3><p>Mortalidade, consciência e o instante em que a luz cessa.</p></div>
+<div class="card"><b>VI</b><h3>Mitologia Sombria</h3><p>Deuses esquecidos, cosmologias extintas, folclore que ainda sussurra.</p></div>
+<div class="card"><b>VII</b><h3>A Filosofia do Inverno</h3><p>Solidão, desapego, transformação. Seção autoral.</p></div>
+</div>
+</section>
+
+<section id="acervo">
+<h2>O Acervo</h2>
+<p class="sub">Nem tudo aqui é igualmente raro. O selo mostra em que forma cada obra chega a você hoje.</p>
+<input id="q" type="search" placeholder="Buscar por título, autor, século ou tradição…" aria-label="Buscar no acervo">
+<div id="chips"></div>
+<div id="list"></div>
+<p class="note">Digitalizações legais: Internet Archive, Gallica (BnF), e-rara, Wellcome Collection e Embassy of the Free Mind (Bibliotheca Philosophica Hermetica). Confira sempre a licença de cada cópia.</p>
+</section>
+
+<section id="inverno">
+<h2>A Filosofia do Inverno</h2>
+<p class="sub">Fragmentos da câmara sétima.</p>
+<blockquote>A solidão não é a falta de companhia. É o primeiro lugar onde a alma encontra quem sempre esteve ali, em silêncio — e nem sempre amável.</blockquote>
+<blockquote>Amar é permitir que o outro permaneça incompreensível. Possuir é exigir que ele se explique até morrer.</blockquote>
+<blockquote>Tudo o que floresce ensaia, devagar, a própria despedida.</blockquote>
+</section>
+</main>
+
+<footer>
+O arquivo lembra de quem o lê.
+<small>Câmaras ainda seladas · Glossário · Arquivo de Símbolos · Manuscritos digitalizados</small>
+</footer>
+
+<script>
+const B=[
+["Picatrix (Ghāyat al-Ḥakīm)","atribuído a Maslama al-Majrīṭī","XI","Magia","manuscrito · tradução moderna","Talismãs astrais, correspondências planetárias, ascensão da alma pelas esferas.","Escrito em árabe e vertido ao latim no séc. XIII; a edição crítica árabe só surgiu em 1933."],
+["Corpus Hermeticum","textos atribuídos a Hermes Trismegisto","II–III","Hermetismo","edição histórica · tradução moderna","Nous, regeneração, o cosmos como emanação divina.","Ficino o traduziu em 1463; em 1614 Casaubon provou que não era do Egito antigo."],
+["De Occulta Philosophia","Heinrich Cornelius Agrippa","XVI","Magia","edição histórica · tradução moderna","Três mundos (elemental, celeste, intelectual), virtudes ocultas, cabala cristã.","Circulou em manuscrito desde c. 1510; o autor a renegou em 1530 e ainda assim a publicou."],
+["Chymische Hochzeit Christiani Rosencreutz","atribuída a Johann Valentin Andreae","XVII","Hermetismo","edição histórica · tradução moderna","Sete dias de núpcias alquímicas: morte, julgamento, renascimento.","Impressa em Estrasburgo em 1616; Andreae a chamaria de ludibrium, um jogo."],
+["Atalanta Fugiens","Michael Maier","XVII","Alquimia","edição histórica · fac-símile","Cinquenta emblemas: imagem, epigrama, fuga musical e discurso.","Impresso em 1617 com gravuras de Merian: um livro feito para ser lido, visto e ouvido."],
+["Mutus Liber","atribuído a “Altus”","XVII","Alquimia","edição histórica · fac-símile","Quinze gravuras sem palavras: a Grande Obra como leitura de imagens.","La Rochelle, 1677. O único aviso: reza, lê, relê, trabalha — e encontrarás."],
+["Splendor Solis","atribuído a Salomon Trismosin","XVI","Alquimia","manuscrito · fac-símile","Vinte e duas pranchas: o vaso, a putrefação, o sol nascente da obra.","O exemplar mais célebre (c. 1582) é iluminado a ouro; Trismosin talvez seja figura lendária."],
+["Sacred Magic of Abramelin the Mage","atribuído a Abraão de Worms","XV–XVII","Magia","manuscrito · tradução moderna","Retiro de dezoito meses para alcançar o Santo Anjo Guardião.","A versão popular (Mathers, 1898) vem de um manuscrito francês tardio; os alemães são mais antigos."],
+["The Kybalion","“Três Iniciados” (pseudônimo)","XX","Hermetismo","edição moderna (1908)","Sete princípios: mentalismo, correspondência, vibração, polaridade, ritmo, causa e efeito, gênero.","Não é antigo: é hermetismo do Novo Pensamento. Cuidado com quem o vende como milenar."],
+["The Cloud of Unknowing","anônimo inglês","XIV","Mística","manuscrito · tradução moderna","Teologia negativa: Deus se alcança pelo esquecimento, não pelo saber.","Seu autor jamais foi identificado; sobrevive em poucos manuscritos em inglês medieval."],
+["Zohar","atribuído a Shimon bar Yochai","XIII","Mística","manuscrito · tradução moderna","Ein Sof, as sefirot, a Shekhinah, a Torá como corpo oculto.","A tradição o situa no séc. II; os estudiosos, na Espanha medieval, na órbita de Moisés de León."],
+["Ars Notoria","atribuída a Salomão","XIII","Magia","manuscrito · tradução moderna","Orações e figuras (notae) para obter memória, eloquência e saber.","Condenada por teólogos e copiada em segredo: magia que prometia sabedoria, não ouro."],
+["Aurora Consurgens","pseudo-Tomás de Aquino","XIII–XIV","Alquimia","manuscrito · fac-símile","A Sabedoria (Sophia) como a pedra: união dos opostos, morte e aurora.","A atribuição a Aquino é duvidosa; o manuscrito iluminado de Zurique fascinou Jung."],
+["Theatrum Chemicum","reunido pelo editor Lazarus Zetzner","XVII","Alquimia","edição histórica · fac-símile","Antologia monumental de tratados da alquimia latina.","Publicado em Estrasburgo a partir de 1602 e ampliado até seis volumes."]
+];
+const n=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+let F=[];try{F=JSON.parse(localStorage.getItem("su-fav")||"[]")}catch(_){}
+let g="Todas",q="",sv=false;
+const $=s=>document.querySelector(s);
+$("#chips").innerHTML=["Todas","Hermetismo","Alquimia","Magia","Mística"].map(x=>`<button class="chip" data-g="${x}">${x}</button>`).join("")+`<button class="chip" id="sv">☩ Guardadas</button>`;
+function R(){
+const l=B.map((b,i)=>[b,i]).filter(([b,i])=>(g=="Todas"||b[3]==g)&&(!sv||F.includes(i))&&n(b.join(" ")).includes(q));
+$("#list").innerHTML=l.length?l.map(([b,i])=>`<details><summary><span class="tt">${b[0]}</span><i>séc. ${b[2]} · ${b[4]}</i><button class="st${F.includes(i)?" on":""}" data-i="${i}" aria-label="Guardar">☩</button></summary><div class="bd"><p><em>${b[1]}</em> · ${b[3]}</p><p><b>Conceitos.</b> ${b[5]}</p><p><b>Curiosidade.</b> ${b[6]}</p></div></details>`).join(""):`<p class="sub">Nada responde a essa busca. O arquivo permanece em silêncio.</p>`;
+document.querySelectorAll("[data-g]").forEach(c=>c.classList.toggle("on",c.dataset.g==g));
+$("#sv").classList.toggle("on",sv)}
+$("#q").oninput=e=>{q=n(e.target.value);R()};
+$("#chips").onclick=e=>{const c=e.target.closest("button");if(!c)return;if(c.id=="sv")sv=!sv;else g=c.dataset.g;R()};
+$("#list").onclick=e=>{const b=e.target.closest(".st");if(!b)return;e.preventDefault();const i=+b.dataset.i;F=F.includes(i)?F.filter(x=>x!=i):[...F,i];try{localStorage.setItem("su-fav",JSON.stringify(F))}catch(_){}b.classList.toggle("on")};
+R();
+</script>
+</body>
+</html>
